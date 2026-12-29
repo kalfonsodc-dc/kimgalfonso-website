@@ -2,7 +2,7 @@
   --navy:#2c2c59;
   --navy2:#202044;
   --coral:#ee4a21;
-  --coral-text:#c7381a;
+  --coral-text:#b5321a; /* 5:1+ on white and on the light hero gradients */
   --coral-fill:#d4401b; /* coral dark enough for white text at 4.5:1 */
   --sky:#f0fbff;
   --cream:#fff8ec;
@@ -392,4 +392,23 @@ a.coming-soon-badge:hover { background:#ffe4da; text-decoration:underline; text-
 .cover-btn { width:100%; margin-top:12px; }
 @media (max-width: 620px) {
   .format-grid { grid-template-columns:1fr; }
+}
+
+/* ---- Accessibility fixes ---- */
+/* Focus outline that stays visible on the dark navy band and footer */
+.prelaunch-cta a:focus-visible, .prelaunch-cta button:focus-visible,
+.quote-band a:focus-visible, footer a:focus-visible {
+  outline-color:#fff;
+}
+/* Skip-link target: the page's main heading */
+#main-heading { scroll-margin-top:96px; }
+#main-heading:focus { outline-offset:6px; }
+/* Keep in-page jumps and focused items clear of the sticky header */
+html { scroll-padding-top:96px; }
+/* On small or short screens (phones, landscape, 200% zoom) the header
+   would cover a third of the view, so let it scroll away */
+@media (max-width: 980px), (max-height: 640px) {
+  header { position:static; }
+  html { scroll-padding-top:0; }
+  #main-heading { scroll-margin-top:0; }
 }
